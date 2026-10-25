@@ -1,0 +1,130 @@
+[
+  {
+    "chapter": 3,
+    "title": "贾雨村夤缘复旧职 林黛玉抛父进京都",
+    "event_id": "e001",
+    "event": "黛玉进府",
+    "summary": "黛玉初入荣国府，宝黛初见，摔玉使二人的缘分和贾府秩序同时显影。",
+    "theme": {
+      "name": "初入荣国",
+      "tone": "陌生、华贵、微带不安",
+      "accent": "#c06a3f",
+      "text": "#fff3df",
+      "overlay": "rgba(34, 10, 2, 0.68)",
+      "background": "linear-gradient(135deg, #3b1607 0%, #7c2f1d 48%, #d6a44b 100%)",
+      "asset": "/static/assets/backgrounds/chapter-entry.png"
+    }
+  },
+  {
+    "chapter": 18,
+    "title": "皇恩重元妃省父母 天伦乐宝玉呈才藻",
+    "event_id": "e005",
+    "event": "元妃省亲",
+    "summary": "元妃省亲与大观园落成，将贾府推至极盛，繁华之中已隐含盛极而衰。",
+    "theme": {
+      "name": "烈火烹油",
+      "tone": "富丽、明亮、礼制森严",
+      "accent": "#f0c34a",
+      "text": "#fff8dc",
+      "overlay": "rgba(36, 18, 0, 0.62)",
+      "background": "linear-gradient(135deg, #351a00 0%, #8a541a 52%, #f0c34a 100%)",
+      "asset": "/static/assets/backgrounds/chapter-grand-view.png"
+    }
+  },
+  {
+    "chapter": 23,
+    "title": "西厢记妙词通戏语 牡丹亭艳曲警芳心",
+    "event_id": "e003",
+    "event": "共读西厢",
+    "summary": "宝黛共读《西厢》，大观园青春气息正盛，情感由默契进入诗意表白。",
+    "theme": {
+      "name": "春园私语",
+      "tone": "青绿、轻盈、暗含心动",
+      "accent": "#7fb069",
+      "text": "#f5ffe8",
+      "overlay": "rgba(8, 32, 18, 0.64)",
+      "background": "linear-gradient(135deg, #0d2f1d 0%, #3f6f40 52%, #d7cf88 100%)",
+      "asset": "/static/assets/backgrounds/chapter-garden.png"
+    }
+  },
+  {
+    "chapter": 27,
+    "title": "滴翠亭杨妃戏彩蝶 埋香冢飞燕泣残红",
+    "event_id": "e006",
+    "event": "黛玉葬花",
+    "summary": "葬花将黛玉的身世、敏感与命运凝成诗意预言，画面由春盛转向残红。",
+    "theme": {
+      "name": "残红入土",
+      "tone": "粉灰、清冷、哀婉",
+      "accent": "#d98b9a",
+      "text": "#fff0f3",
+      "overlay": "rgba(38, 13, 21, 0.70)",
+      "background": "linear-gradient(135deg, #32101b 0%, #875060 52%, #e4b8bc 100%)",
+      "asset": "/static/assets/backgrounds/chapter-burial.png"
+    }
+  },
+  {
+    "chapter": 32,
+    "title": "诉肺腑心迷活宝玉 含耻辱情烈死金钏",
+    "event_id": "e008",
+    "event": "宝黛诉肺腑",
+    "summary": "宝玉与黛玉互证知己，金钏之死也让温情背后的等级压力显形。",
+    "theme": {
+      "name": "肺腑与冷井",
+      "tone": "深蓝、压抑、情感炽热",
+      "accent": "#6fa8dc",
+      "text": "#eef7ff",
+      "overlay": "rgba(4, 16, 34, 0.72)",
+      "background": "linear-gradient(135deg, #07162d 0%, #1e4d66 50%, #8ab6c8 100%)",
+      "asset": "/static/assets/backgrounds/chapter-confession.png"
+    }
+  },
+  {
+    "chapter": 33,
+    "title": "手足耽耽小动唇舌 不肖种种大承笞挞",
+    "event_id": "e002",
+    "event": "宝玉挨打",
+    "summary": "父权、流言与情感互相冲撞，宝玉挨打使人物立场全面分化。",
+    "theme": {
+      "name": "笞挞阴云",
+      "tone": "赤褐、沉重、冲突",
+      "accent": "#bd4a35",
+      "text": "#fff1e8",
+      "overlay": "rgba(29, 7, 4, 0.75)",
+      "background": "linear-gradient(135deg, #210805 0%, #753025 48%, #b78355 100%)",
+      "asset": "/static/assets/backgrounds/chapter-beating.png"
+    }
+  },
+  {
+    "chapter": 74,
+    "title": "惑奸谗抄检大观园 矢孤介杜绝宁国府",
+    "event_id": "e004",
+    "event": "抄检大观园",
+    "summary": "抄检大观园撕开青春乐园的外衣，晴雯与探春的反应显出衰败不可逆。",
+    "theme": {
+      "name": "秋夜抄检",
+      "tone": "冷灰、肃杀、裂变",
+      "accent": "#9aa0a6",
+      "text": "#f3f6f7",
+      "overlay": "rgba(9, 13, 17, 0.76)",
+      "background": "linear-gradient(135deg, #0c1115 0%, #3e4a4f 54%, #9aa0a6 100%)",
+      "asset": "/static/assets/backgrounds/chapter-raid.png"
+    }
+  },
+  {
+    "chapter": 97,
+    "title": "林黛玉焚稿断痴情 薛宝钗出闺成大礼",
+    "event_id": "",
+    "event": "宝钗成婚与黛玉病重",
+    "summary": "金玉良缘兑现，木石前盟断裂，喜庆色被病榻与焚稿的冷意吞没。",
+    "theme": {
+      "name": "红白交错",
+      "tone": "红白相冲、压抑、宿命",
+      "accent": "#d44f49",
+      "text": "#fff2f1",
+      "overlay": "rgba(36, 5, 7, 0.74)",
+      "background": "linear-gradient(135deg, #240507 0%, #7a1f25 48%, #efe4d1 100%)",
+      "asset": "/static/assets/backgrounds/chapter-marriage.png"
+    }
+  }
+]

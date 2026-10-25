@@ -1,0 +1,279 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="app-container">
+
+  <!-- 顶栏 -->
+  <header class="topbar">
+    <span class="logo">红　楼　梦</span>
+    <span class="subtitle">人物与事件分析系统 · 复旦大学曦源项目 2026(c)</span>
+    <div class="protagonist-picker">
+      <span class="picker-label">AI 主人公</span>
+      <select id="protagonistSelect" onchange="selectProtagonist(this.value)">
+        <option value="">研究者视角</option>
+      </select>
+    </div>
+    <button class="council-btn casting-btn" id="castingBtn" onclick="openCasting()">选角评估</button>
+    <button class="council-btn" onclick="openCouncil()">议事厅</button>
+    <button class="settings-btn" onclick="openSettings()">⚙ 设置</button>
+  </header>
+
+  <!-- 左：会话列表 -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <button class="btn-new" onclick="newSession()">＋ 新会话</button>
+      <button class="btn-batch" id="batchToggle" onclick="toggleBatch()">批量</button>
+    </div>
+    <div class="batch-actions" id="batchActions">
+      <button class="btn-del-sel" onclick="batchDelete()">删除选中</button>
+      <button class="btn-exp-sel" onclick="batchExport('json')">导出 JSON</button>
+      <button class="btn-exp-sel" onclick="batchExport('markdown')">导出 MD</button>
+    </div>
+    <div class="session-list" id="sessionList"></div>
+  </aside>
+
+  <!-- 中：对话区 -->
+  <main class="chat-area">
+    <section class="protagonist-identity" id="protagonistIdentity">
+      <div class="identity-avatar" id="identityAvatar"></div>
+      <div class="identity-copy">
+        <span id="identityName">研究者视角</span>
+        <p id="identityDesc">以文学研究口吻回答人物、事件与关系问题。</p>
+      </div>
+    </section>
+    <div class="chat-messages" id="chatMessages">
+      <div class="welcome-msg" id="welcomeMsg">
+        <h2>红　楼　梦</h2>
+        <p>
+          探索人物命运与事件因果<br>
+          点击右侧图谱中的人物节点，或新建会话开始分析
+        </p>
+        <div class="hint">
+          建议提问方式：<br>
+          「林黛玉为何总以泪洗面？」<br>
+          「王熙凤在抄检大观园中的动机是什么？」<br>
+          「宝玉挨打后，各人的反应说明了什么？」
+        </div>
+        <p class="invite-notice" id="inviteNotice" hidden>
+          还没有 ZenMux API Key。可用邀请码
+          <a class="invite-link" href="https://zenmux.ai/invite/GBQMC5" target="_blank" rel="noreferrer">GBQMC5</a>
+          开通后再填到设置里。本地向量检索不需要 Key。
+        </p>
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <textarea
+        class="chat-input"
+        id="chatInput"
+        placeholder="询问人物、事件、关系……（Enter 发送，Shift+Enter 换行）"
+        rows="1"
+        onkeydown="handleKey(event)"
+        oninput="autoResize(this)"
+      ></textarea>
+      <button
+        class="btn-chat-image"
+        id="conversationImageBtn"
+        type="button"
+        onclick="generateImageForConversation()"
+        title="根据当前聊天内容生成图像"
+      >绘图</button>
+      <button class="btn-send" id="sendBtn" onclick="sendMessage()">发　送</button>
+    </div>
+  </main>
+
+  <!-- 右：图谱 -->
+  <aside class="graph-panel">
+    <div class="graph-header">
+      <h3>人物关系图谱</h3>
+      <button class="filter-btn active" data-filter="core" onclick="filterGraph('core', this)">核心</button>
+      <button class="filter-btn" data-filter="all" onclick="filterGraph('all', this)">全部</button>
+      <button class="filter-btn" data-filter="贾府" onclick="filterGraph('贾府', this)">贾府</button>
+      <button class="filter-btn" data-filter="爱情" onclick="filterGraph('爱情', this)">爱情</button>
+      <button class="filter-btn" data-filter="亲情" onclick="filterGraph('亲情', this)">亲情</button>
+      <div class="graph-search">
+        <input id="graphSearchInput" class="graph-search-input" placeholder="搜索人物…" />
+        <button class="graph-search-btn" onclick="searchAndFocus()">查找</button>
+      </div>
+    </div>
+    <div class="timeline-panel">
+      <div class="timeline-meta">
+        <span id="chapterLabel">第 3 回</span>
+        <span id="chapterTone">初入荣国</span>
+      </div>
+      <input id="chapterSlider" class="chapter-slider" type="range" min="3" max="97" value="3" step="1" oninput="handleChapterSlide(this.value)">
+      <div class="chapter-summary" id="chapterSummary"></div>
+    </div>
+    <svg id="graph-svg"></svg>
+  </aside>
+
+</div>
+
+<!-- AI 绘图浮层 -->
+<div class="image-overlay" id="imageOverlay" onclick="handleImageOverlayClick(event)">
+  <section class="image-modal" aria-label="AI 绘图结果">
+    <div class="image-toolbar">
+      <div>
+        <span id="imageModalTitle">AI 绘图</span>
+        <small id="imageModalMeta"></small>
+      </div>
+      <div class="image-actions">
+        <button type="button" onclick="zoomGeneratedImage(0.85)">缩小</button>
+        <button type="button" onclick="resetGeneratedImageView()">复位</button>
+        <button type="button" onclick="zoomGeneratedImage(1.18)">放大</button>
+        <button type="button" onclick="saveGeneratedImage()">保存</button>
+        <button type="button" onclick="copyGeneratedImage()">复制</button>
+        <button type="button" onclick="closeImageViewer()">×</button>
+      </div>
+    </div>
+    <div class="image-stage" id="imageStage">
+      <div class="image-loading" id="imageLoading">正在生成图像…</div>
+      <img id="generatedImage" alt="AI 绘图结果" draggable="false">
+      <video id="generatedVideo" controls loop playsinline></video>
+    </div>
+    <div class="video-bar" id="videoBar">
+      <span class="video-bar-label">以此图生成视频</span>
+      <select id="videoModelSelect"></select>
+      <select id="videoDurationSelect">
+        <option value="4">4 秒</option>
+        <option value="6">6 秒</option>
+        <option value="8">8 秒</option>
+      </select>
+      <button type="button" id="videoGenerateBtn" onclick="generateVideoFromImage()">生成视频</button>
+      <button type="button" id="videoToggleBtn" onclick="toggleGeneratedVideo()" style="display:none">看图片</button>
+      <button type="button" id="videoSaveBtn" onclick="saveGeneratedVideo()" style="display:none">保存视频</button>
+      <span class="video-status" id="videoStatus"></span>
+    </div>
+    <details class="image-prompt-panel">
+      <summary>查看绘图提示词</summary>
+      <pre id="imagePromptText"></pre>
+    </details>
+  </section>
+</div>
+
+<!-- 原文浮层 -->
+<div class="source-overlay" id="sourceOverlay" onclick="handleSourceOverlayClick(event)">
+  <section class="source-modal" aria-label="小说原文">
+    <div class="source-modal-toolbar">
+      <span id="sourceModalTitle">小说原文</span>
+      <div class="source-modal-actions">
+        <a id="sourceOpenNew" href="#" target="_blank" rel="noopener">新页打开</a>
+        <button type="button" onclick="closeSourceReader()">×</button>
+      </div>
+    </div>
+    <iframe id="sourceFrame" title="小说原文"></iframe>
+  </section>
+</div>
+
+<!-- 议事厅 -->
+<div class="council-overlay" id="councilOverlay" onclick="handleCouncilOverlayClick(event)">
+  <section class="council-hall" aria-label="议事厅">
+    <div class="council-toolbar">
+      <div>
+        <h2>议事厅</h2>
+        <p>众人依小说事实发言，最后由贾母收束。</p>
+      </div>
+      <button class="council-close" onclick="closeCouncil()">×</button>
+    </div>
+    <div class="council-controls">
+      <select id="topicTemplateSelect" onchange="selectCouncilTemplate(this.value)"></select>
+      <textarea id="customTopicInput" rows="3" placeholder="也可以自拟议题，例如：如何看待宝玉挨打后的众人反应？"></textarea>
+      <label class="council-rounds">
+        <span>轮数</span>
+        <input id="councilRoundsInput" type="number" min="1" max="8" value="3">
+      </label>
+      <button class="btn-council-run" id="councilRunBtn" onclick="runCouncil()">开议</button>
+    </div>
+    <div class="council-topic" id="councilTopic"></div>
+    <div class="council-participants" id="councilParticipants"></div>
+    <div class="council-conclusion" id="councilConclusion"></div>
+  </section>
+</div>
+
+<!-- 选角评估弹窗（研究者身份） -->
+<div class="casting-overlay" id="castingOverlay" onclick="handleCastingOverlayClick(event)">
+  <div class="casting-modal">
+    <h2>选　角　评　估</h2>
+    <p class="casting-intro">
+      以研究者身份评估候选演员：可上传照片、简历（PDF / txt / md）以及演员本人对《红楼梦》和角色的看法，
+      最多 5 个附件，材料不必齐全。
+    </p>
+    <div class="form-group">
+      <label>候选人姓名（可选）</label>
+      <input type="text" class="form-input" id="candidateNameInput" placeholder="例如：张三">
+    </div>
+    <div class="form-group">
+      <label>补充说明（可选）</label>
+      <textarea class="form-input" id="castingNotesInput" rows="3"
+        placeholder="例如：候选人有话剧经验，团队初步意向是黛玉或探春……"></textarea>
+    </div>
+    <div class="form-group">
+      <label>候选人材料（图片 / PDF / txt / md，单个不超过 8MB）</label>
+      <input type="file" id="castingFileInput" multiple
+        accept="image/jpeg,image/png,image/webp,image/gif,.pdf,.txt,.md"
+        style="display:none" onchange="handleCastingFiles(this.files)">
+      <button class="btn-add-model" type="button"
+        onclick="document.getElementById('castingFileInput').click()">＋ 添加附件</button>
+      <div class="casting-file-list" id="castingFileList"></div>
+    </div>
+    <span class="key-hint" id="castingHint"></span>
+    <button class="btn-save" id="castingSubmitBtn" onclick="submitCasting()">开始评估</button>
+  </div>
+</div>
+
+<!-- 设置弹窗 -->
+<div class="settings-overlay" id="settingsOverlay" onclick="handleOverlayClick(event)">
+  <div class="settings-modal">
+    <h2>系　统　设　置</h2>
+    <div class="form-group">
+      <label>网络</label>
+      <span class="key-hint" id="networkHint">正在检测代理…</span>
+      <button class="btn-test-image" type="button" id="detectNetworkBtn" onclick="detectNetwork()">重新检测代理</button>
+    </div>
+    <div class="form-group">
+      <label>API Key（ZenMux）</label>
+      <input type="password" class="form-input" id="apiKeyInput" placeholder="输入新 API Key（留空保持不变）">
+      <span class="key-hint" id="keyHint"></span>
+      <button class="btn-test-image" type="button" id="testKeyBtn" onclick="testApiKey()">测试 API Key</button>
+      <span class="key-hint" id="keyTestHint"></span>
+    </div>
+    <div class="form-group">
+      <label>选择模型</label>
+      <div class="model-list" id="modelList"></div>
+      <button class="btn-add-model" onclick="addModel()">＋ 添加模型</button>
+      <button class="btn-test-image" type="button" id="testModelBtn" onclick="testChatModel()">测试当前模型</button>
+      <span class="key-hint" id="modelTestHint"></span>
+    </div>
+    <div class="form-group">
+      <label>绘图模型</label>
+      <div class="model-list" id="imageModelList"></div>
+      <button class="btn-add-model" onclick="addImageModel()">＋ 添加绘图模型</button>
+    </div>
+    <div class="form-group">
+      <label>视频模型</label>
+      <div class="model-list" id="videoModelList"></div>
+      <button class="btn-add-model" onclick="addVideoModel()">＋ 添加视频模型</button>
+    </div>
+    <div class="form-group">
+      <label>嵌入模型（向量检索）</label>
+      <div class="model-list" id="embeddingModelList"></div>
+      <button class="btn-add-model" type="button" onclick="addEmbeddingModel()">＋ 添加嵌入模型</button>
+      <span class="key-hint" id="embeddingHint"></span>
+      <button class="btn-add-model" type="button" id="downloadWeightsBtn" onclick="downloadLocalWeights()">从镜像下载本地查询权重（约 118MB）</button>
+    </div>
+    <div class="form-group">
+      <label>绘图风格</label>
+      <select class="form-input" id="imageStyleSelect"></select>
+      <button class="btn-test-image" type="button" onclick="testImageModel()">测试绘图模型</button>
+      <span class="key-hint" id="imageTestHint"></span>
+    </div>
+    <button class="btn-save" onclick="saveSettings()">保　存</button>
+  </div>
+</div>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="{{ url_for('static', filename='js/graph.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+<script src="{{ url_for('static', filename='js/image.js') }}"></script>
+<script src="{{ url_for('static', filename='js/council.js') }}"></script>
+<script src="{{ url_for('static', filename='js/casting.js') }}"></script>
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}

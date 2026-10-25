@@ -1,0 +1,25 @@
+{
+  "name": "red-dream",
+  "productName": "红楼梦",
+  "version": "1.0.0",
+  "private": true,
+  "description": "红楼梦人物与事件分析系统原生桌面版",
+  "homepage": "https://github.com/bennix/RedDream",
+  "main": "electron/main.js",
+  "author": "复旦大学曦源项目",
+  "scripts": {
+    "start": "electron .",
+    "check": "node scripts/self-check.js",
+    "embed-check": "node scripts/embed-check.js",
+    "dist": "electron-builder --mac dmg --win nsis --linux deb rpm"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.1",
+    "pdf-parse": "1.1.1",
+    "sql.js": "^1.13.0"
+  },
+  "devDependencies": {
+    "electron": "^35.7.5",
+    "electron-builder": "^26.4.0"
+  }
+}

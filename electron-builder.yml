@@ -1,0 +1,88 @@
+appId: edu.fudan.xiyuan.reddream
+productName: 红楼梦
+copyright: 复旦曦源 2026 项目
+artifactName: RedDream-${version}-${os}.${ext}
+directories:
+  output: dist
+  buildResources: build
+asar: true
+asarUnpack:
+  - "**/node_modules/sql.js/**"
+  - "**/node_modules/@huggingface/**"
+files:
+  - electron/**/*
+  - native/**/*
+  - package.json
+  - "!**/.DS_Store"
+extraResources:
+  - from: app
+    to: app
+  - from: instance
+    to: instance
+    filter:
+      - "**/*"
+      - "!hlm.db"
+      - "!encryption-seed.txt"
+      - "!chroma/**"
+      - "!summary-docs.json"
+  - from: models/Xenova
+    to: models/Xenova
+mac:
+  identity: "ZHIPING XU (5N66S29EK2)"
+  category: public.app-category.education
+  target:
+    - target: dmg
+      arch:
+        - arm64
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  icon: electron/icon.png
+  entitlements: electron/entitlements.mac.plist
+  entitlementsInherit: electron/entitlements.mac.plist
+  notarize: true
+dmg:
+  title: 红楼梦 ${version}
+win:
+  signAndEditExecutable: false
+  icon: electron/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+linux:
+  icon: electron/icon.png
+  target:
+    - target: deb
+      arch:
+        - x64
+    - target: rpm
+      arch:
+        - x64
+  category: Education
+  maintainer: 复旦曦源 <zpxu@fudan.edu.cn>
+deb:
+  depends:
+    - libgtk-3-0
+    - libnotify4
+    - libnss3
+    - libxss1
+    - libxtst6
+    - xdg-utils
+    - libatspi2.0-0
+    - libuuid1
+    - libsecret-1-0
+rpm:
+  depends:
+    - gtk3
+    - libnotify
+    - nss
+    - libXScrnSaver
+    - libXtst
+    - xdg-utils
+    - at-spi2-core
+    - libuuid
+    - libsecret

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block body %}
+<main class="source-page">
+  <article class="source-reader">
+    {% if not embedded %}
+      <a class="source-back" href="/">← 返回分析系统</a>
+    {% endif %}
+    <h1>{{ source.title }}</h1>
+    <div class="source-meta">第 {{ source.chapter }} 回原文</div>
+    <div class="source-text">
+      {% for para in source.text.split('\n') %}
+        {% if para.strip() %}
+          <p>{{ para }}</p>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </article>
+</main>
+{% endblock %}

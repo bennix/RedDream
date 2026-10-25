@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>红楼梦 · 复旦曦源 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #140804;
+    --lacquer: #2a1008;
+    --paper: #f3e2c4;
+    --muted: #b89a72;
+    --gold: #e0b15a;
+    --cinnabar: #9d2a22;
+    --line: rgba(224, 177, 90, 0.45);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    color: var(--paper);
+    font-family: "Noto Serif SC", "Songti SC", serif;
+    background:
+      radial-gradient(900px 520px at 78% 18%, rgba(157, 42, 34, 0.28), transparent 60%),
+      radial-gradient(700px 480px at 12% 80%, rgba(224, 177, 90, 0.12), transparent 55%),
+      var(--ink);
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.18;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>");
+  }
+  .frame {
+    min-height: 100vh;
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 28px;
+  }
+  .spine {
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0 8px;
+  }
+  .spine b {
+    writing-mode: vertical-rl;
+    font-family: "Ma Shan Zheng", cursive;
+    font-size: 54px;
+    font-weight: 400;
+    letter-spacing: 10px;
+    color: var(--gold);
+  }
+  .year {
+    writing-mode: vertical-rl;
+    letter-spacing: 6px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  main { max-width: 1080px; padding: 18px 8px 48px; }
+  .mast {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 36px;
+    align-items: end;
+  }
+  .kicker {
+    margin: 0 0 14px;
+    color: var(--gold);
+    letter-spacing: 0.42em;
+    font-size: 13px;
+  }
+  h1 {
+    margin: 0;
+    font-weight: 600;
+    font-size: clamp(40px, 6vw, 76px);
+    line-height: 1.05;
+    letter-spacing: 0.12em;
+  }
+  .lead {
+    max-width: 38em;
+    margin: 22px 0 0;
+    color: #ead8b4;
+    font-size: 18px;
+    line-height: 1.9;
+  }
+  .portrait-wrap { position: relative; justify-self: end; }
+  .portrait {
+    width: min(280px, 70vw);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    filter: saturate(0.85);
+  }
+  .seal {
+    position: absolute;
+    right: 8px;
+    bottom: 10px;
+    width: 74px;
+    height: 74px;
+    border: 2px solid var(--cinnabar);
+    color: #e8b2a4;
+    display: grid;
+    place-items: center;
+    font-family: "Ma Shan Zheng", cursive;
+    font-size: 28px;
+    letter-spacing: 2px;
+    transform: rotate(-8deg);
+    background: rgba(20, 8, 4, 0.45);
+  }
+  .downloads {
+    margin-top: 54px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  a.vol {
+    text-decoration: none;
+    color: inherit;
+    min-height: 210px;
+    padding: 22px 18px 18px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(42, 16, 8, 0.9), rgba(20, 8, 4, 0.4));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+  a.vol:hover { transform: translateY(-6px); border-color: var(--gold); }
+  .vol small { color: var(--gold); letter-spacing: 0.28em; font-size: 12px; }
+  .vol strong { display: block; margin-top: 16px; font-size: 28px; font-weight: 600; letter-spacing: 0.08em; }
+  .vol span { color: var(--muted); line-height: 1.7; font-size: 14px; }
+  .note {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  footer {
+    margin-top: 48px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    color: var(--muted);
+    letter-spacing: 0.22em;
+    font-size: 13px;
+  }
+  @media (max-width: 900px) {
+    .frame { grid-template-columns: 1fr; padding: 18px; }
+    .spine { border-right: 0; border-bottom: 1px solid var(--line); flex-direction: row; padding: 0 0 14px; }
+    .spine b, .year { writing-mode: horizontal-tb; letter-spacing: 0.2em; }
+    .spine b { font-size: 36px; }
+    .mast, .downloads { grid-template-columns: 1fr; }
+    .portrait-wrap { justify-self: start; }
+    footer { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <aside class="spine">
+      <b>红楼梦</b>
+      <div class="year">复旦曦源 · 二〇二六</div>
+    </aside>
+    <main>
+      <section class="mast">
+        <div>
+          <p class="kicker">人物 · 事件 · 原文</p>
+          <h1>一部书，<br>一间研究室。</h1>
+          <p class="lead">原生桌面应用。图谱、章回、对话、绘图与视频都在本机窗口里完成。安装包不写入 API Key，第一次打开后在设置中自行填写。</p>
+        </div>
+        <div class="portrait-wrap">
+          <img class="portrait" src="assets/baoyu.png" alt="贾宝玉">
+          <div class="seal">曦源</div>
+        </div>
+      </section>
+      <section class="downloads" aria-label="四个版本下载">
+        <a class="vol" href="https://github.com/bennix/RedDream/releases/download/v1.0.0/RedDream-1.0.0-mac.dmg">
+          <div><small>卷一</small><strong>macOS</strong></div>
+          <span>DMG · Apple 芯片<br>下载磁盘映像</span>
+        </a>
+        <a class="vol" href="https://github.com/bennix/RedDream/releases/download/v1.0.0/RedDream-1.0.0-win.exe">
+          <div><small>卷二</small><strong>Windows</strong></div>
+          <span>安装程序 · 64 位<br>下载 EXE</span>
+        </a>
+        <a class="vol" href="https://github.com/bennix/RedDream/releases/download/v1.0.0/RedDream-1.0.0-linux.deb">
+          <div><small>卷三</small><strong>Debian</strong></div>
+          <span>DEB · x64<br>Ubuntu / Debian</span>
+        </a>
+        <a class="vol" href="https://github.com/bennix/RedDream/releases/download/v1.0.0/RedDream-1.0.0-linux.rpm">
+          <div><small>卷四</small><strong>RPM</strong></div>
+          <span>RPM · x86_64<br>Fedora / RHEL</span>
+        </a>
+      </section>
+      <p class="note">四个安装包都不含 API Key，也不含本机会话。代理会在打开后自动检测。源代码与发布文件见 <a href="https://github.com/bennix/RedDream" style="color:#e0b15a">GitHub</a>。</p>
+      <footer>
+        <span>复旦曦源 2026 项目</span>
+        <span>红楼梦</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

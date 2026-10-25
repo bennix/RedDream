@@ -1,0 +1,804 @@
+% !TEX program = xelatex
+\documentclass[UTF8,openany,12pt]{ctexbook}
+
+\usepackage[a4paper,margin=2.25cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\usepackage{setspace}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=red!55!black,
+  urlcolor=blue!55!black,
+  citecolor=red!55!black,
+  pdftitle={RedDreamFlask 学生入门讲义},
+  pdfauthor={Codex}
+}
+
+\setlist[itemize]{leftmargin=2em,itemsep=0.2em}
+\setlist[enumerate]{leftmargin=2em,itemsep=0.2em}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{2em}
+\setstretch{1.16}
+
+\definecolor{HLMRed}{HTML}{8B1A1A}
+\definecolor{HLMGold}{HTML}{C8A24A}
+\definecolor{HLMInk}{HTML}{2A211D}
+\definecolor{HLMPaper}{HTML}{FBF7F0}
+\definecolor{HLMGray}{HTML}{F2EEE8}
+
+\lstdefinestyle{code}{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{HLMGray},
+  rulecolor=\color{HLMGold},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false
+}
+\lstset{style=code}
+
+\newtcolorbox{noteBox}{
+  colback=HLMPaper,
+  colframe=HLMGold,
+  arc=2mm,
+  boxrule=0.6pt,
+  left=1mm,
+  right=1mm,
+  top=1mm,
+  bottom=1mm
+}
+
+\newcommand{\project}{RedDreamFlask}
+\newcommand{\code}[1]{\texttt{#1}}
+\graphicspath{{../../}}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+  {\Huge\bfseries\color{HLMRed} RedDreamFlask 学生入门讲义\par}
+  \vspace{0.7cm}
+  {\Large 面向刚接触系统的 14 章详细说明\par}
+  \vspace{1.2cm}
+  \includegraphics[width=0.78\textwidth]{app/static/assets/backgrounds/chapter-grand-view.png}
+  \vfill
+  {\large 源码、数据库、RAG、人物图谱、AI 对话与图像生成全流程\par}
+  \vspace{0.4cm}
+  {\large 生成日期：2026 年 6 月 9 日\par}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\chapter*{阅读说明}
+\addcontentsline{toc}{chapter}{阅读说明}
+
+这份讲义面向第一次接触 \project{} 的学生。它不假设读者已经熟悉 Flask、RAG、ChromaDB 或前端可视化；它会从“这套系统想解决什么问题”讲到“一个问题从输入框进入系统后，怎样经过后端、数据库、向量检索、模型接口，最后流式显示在页面上”。
+
+本文档基于当前项目目录中的源码与内置数据库撰写。项目核心数据规模如下：结构化人物数据 \code{characters.json} 共有 163 个条目，事件数据 \code{events.json} 共有 8 个代表性事件，关系数据 \code{relations.json} 共有 20 条核心关系，章节时间线 \code{chapters.json} 共有 8 个阶段节点，AI 主人公配置 \code{protagonists.json} 共有 10 个可选角色。内置小说原文 \code{instance/novel\_120.md} 约 259 万字符。ChromaDB 中的 \code{hlm\_knowledge} 集合现有 1993 条知识向量，\code{hlm\_summaries} 集合现有 1 条会话摘要向量。
+
+\begin{noteBox}
+安全提醒：系统支持在设置页输入 API Key，并会加密存入 SQLite 的 \code{settings} 表。教学、交付或打包时不要把真实 API Key 放进压缩包或讲义。刚才打包的源码数据库副本已经删除了 \code{settings.key = 'api\_key'} 的记录。
+\end{noteBox}
+
+\mainmatter
+
+\chapter{系统是什么：从文学问题到可运行应用}
+
+\section{一句话理解}
+
+\project{} 是一套围绕《红楼梦》构建的 Flask Web 应用。它把三类东西放在一起：第一类是传统 Web 系统，包括页面、路由、数据库、配置和测试；第二类是文学知识数据，包括人物、事件、关系、章回、原文和分析文章；第三类是大模型应用能力，包括流式对话、RAG 检索、摘要记忆、人物身份扮演、议事厅多角色讨论和 AI 绘图。
+
+如果把它比作一间教室，学生在输入框里提出文学问题，系统先查教材、查笔记、查历史讨论，再把材料交给一位“红楼梦研究专家”风格的 AI 回答。右侧人物图谱像黑板上的关系图，左侧会话列表像课堂笔记本，中间聊天区是师生问答。
+
+\section{它解决的学习问题}
+
+很多学生读《红楼梦》时会遇到三个障碍。第一，人物众多，关系复杂，初读者很容易把人物、家族、称呼和事件顺序混在一起。第二，原文篇幅长，想找某个事件、人物心理或章回证据时成本很高。第三，普通问答模型虽然能回答问题，但如果没有约束，容易脱离文本事实进行发挥。
+
+\project{} 的设计正是为了降低这些障碍。它通过结构化 JSON 数据给人物、事件、关系打底；通过 ChromaDB 把原文和分析文章切成可检索知识块；通过系统提示词要求回答必须结合章回语境；通过前端图谱把人物关系直观化；通过会话摘要把较长讨论压缩成后续可用的记忆。
+
+\section{主要功能总览}
+
+系统面向用户提供六组功能。第一是聊天问答，用户围绕人物、事件、关系提出问题，系统流式返回答案。第二是 AI 主人公，用户可选择林黛玉、贾宝玉等角色，让系统以人物第一人称回应，同时受小说事实约束。第三是人物关系图谱，右侧 D3 图谱按核心、全部、贾府、爱情、亲情等过滤。第四是章节时间线，滑块会改变当前章回背景、图谱节点和关系可见性。第五是议事厅，让多位人物围绕议题发言，最后由贾母收束。第六是 AI 绘图，既能按人物生成肖像，也能按当前对话生成场景图。
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[node distance=1.1cm, every node/.style={font=\small}]
+  \tikzstyle{box}=[draw=HLMRed, rounded corners, fill=HLMPaper, minimum width=3.4cm, minimum height=0.9cm, align=center]
+  \tikzstyle{arrow}=[-{Latex[length=2.2mm]}, thick, color=HLMRed]
+  \node[box] (student) {学生提问};
+  \node[box, right=1.2cm of student] (frontend) {HTML/CSS/JS\\聊天与图谱界面};
+  \node[box, right=1.2cm of frontend] (flask) {Flask API\\蓝图路由};
+  \node[box, below=1.0cm of flask] (data) {SQLite + JSON\\会话与结构化数据};
+  \node[box, above=1.0cm of flask] (rag) {ChromaDB\\原文与分析检索};
+  \node[box, right=1.2cm of flask] (llm) {大模型接口\\ZenMux/OpenAI 兼容};
+  \node[box, right=1.2cm of llm] (answer) {流式回答\\证据、分析、链接};
+  \draw[arrow] (student) -- (frontend);
+  \draw[arrow] (frontend) -- (flask);
+  \draw[arrow] (flask) -- (rag);
+  \draw[arrow] (flask) -- (data);
+  \draw[arrow] (rag) -- (llm);
+  \draw[arrow] (data) -- (llm);
+  \draw[arrow] (flask) -- (llm);
+  \draw[arrow] (llm) -- (answer);
+\end{tikzpicture}
+}
+\caption{系统总览：从学生提问到流式回答}
+\end{figure}
+
+\chapter{项目目录：第一次打开源码时看哪里}
+
+\section{根目录}
+
+项目根目录是阅读系统的起点。常见文件含义如下：
+
+\begin{longtable}{p{0.28\textwidth}p{0.62\textwidth}}
+\toprule
+路径 & 用途 \\
+\midrule
+\code{run.py} & 启动 Flask 应用，通常是开发环境运行入口。 \\
+\code{config.py} & 全局配置，包括 SQLite 路径、Chroma 持久化目录、数据目录和密钥种子。 \\
+\code{requirements.txt} & Python 依赖列表，包括 Flask、SQLAlchemy、OpenAI SDK、ChromaDB、sentence-transformers、cryptography、pytest 等。 \\
+\code{app/} & 应用主包，包含 Flask 工厂、数据模型、蓝图、服务层、模板和静态资源。 \\
+\code{instance/} & 实例数据目录，保存 SQLite 数据库、ChromaDB、小说原文和派生人物名单。 \\
+\code{scripts/} & 数据预处理和知识库导入脚本。 \\
+\code{tests/} & pytest 测试，覆盖模型、设置、接口和部分服务逻辑。 \\
+\code{docs/plans/} & 早期设计与实现计划，适合理解项目最初的需求拆解。 \\
+\bottomrule
+\end{longtable}
+
+\section{app 目录}
+
+\code{app/\_\_init\_\_.py} 定义 \code{create\_app} 应用工厂。它负责创建 Flask 实例、加载配置、初始化 SQLAlchemy、开启 CORS、注册蓝图，并在应用上下文中执行 \code{db.create\_all()}。这意味着初学者可以把它看作“总装车间”：数据库、路由和配置都在这里汇合。
+
+\code{app/models.py} 定义数据库表模型。当前有四张主要表：\code{sessions} 保存会话，\code{messages} 保存消息，\code{session\_summaries} 保存会话摘要，\code{settings} 保存设置。
+
+\code{app/blueprints/} 保存 Web API。每个文件负责一类功能，例如 \code{chat.py} 负责聊天流，\code{graph.py} 负责人物图谱数据，\code{settings.py} 负责模型和 API Key 设置，\code{council.py} 负责议事厅，\code{images.py} 负责图像生成。
+
+\code{app/services/} 是业务逻辑层。它避免把所有逻辑塞进路由函数里，使代码更容易测试和复用。比如 \code{ContextBuilder} 负责构建提示词上下文，\code{RAGService} 负责 ChromaDB 检索，\code{AIService} 负责调用模型，\code{SummaryService} 负责长会话摘要。
+
+\section{instance 目录}
+
+\code{instance/hlm.db} 是 SQLite 主数据库，保存会话、消息、摘要和设置。它不是只读教材，而是会随用户使用而变化。用户每发一条消息，\code{messages} 表都会新增记录；用户修改模型列表，\code{settings} 表会更新。
+
+\code{instance/chroma/} 是 ChromaDB 的持久化目录。它保存向量索引、元数据和文本块，用于 RAG 检索。注意，ChromaDB 不只是一个 \code{chroma.sqlite3} 文件，还包括若干索引二进制文件，所以备份时应整个目录一起备份。
+
+\code{instance/novel\_120.md} 是内置《红楼梦》120 回原文。图谱模块也会在需要时读取或缓存它，用于派生额外人物候选。
+
+\chapter{运行环境：如何把项目跑起来}
+
+\section{依赖栈}
+
+项目使用 Flask 3.0.3 作为 Web 框架，Flask-SQLAlchemy 管理关系型数据库，Flask-CORS 允许跨域，OpenAI SDK 调用兼容 OpenAI 接口的模型服务，google-genai 支持部分图像模型，ChromaDB 保存向量知识库，sentence-transformers 提供多语言嵌入模型，cryptography 负责 API Key 加密，pytest 用于自动化测试。
+
+\begin{lstlisting}[language=bash,caption={典型启动方式}]
+cd /Users/nellertcai/RedDreamFlask
+source .venv/bin/activate
+pip install -r requirements.txt
+python run.py
+\end{lstlisting}
+
+如果项目提供了 \code{start.sh} 或 \code{scripts/start.sh}，也可以先阅读脚本内容再运行。脚本通常封装了激活环境、设置变量和启动服务的步骤。
+
+\section{配置文件}
+
+\code{config.py} 中最关键的配置包括：
+
+\begin{itemize}
+  \item \code{SQLALCHEMY\_DATABASE\_URI}: 指向 \code{instance/hlm.db}。
+  \item \code{CHROMA\_PERSIST\_DIR}: 指向 \code{instance/chroma}。
+  \item \code{DATA\_DIR}: 指向 \code{app/data}。
+  \item \code{SECRET\_KEY}: Flask 会话密钥，优先从环境变量读取。
+  \item \code{ENCRYPTION\_KEY\_SEED}: API Key 加密种子，当前由机器信息生成。
+\end{itemize}
+
+\begin{noteBox}
+学习时要区分“配置项”和“密钥值”。代码里出现 \code{api\_key}、\code{SECRET\_KEY}、\code{token} 这类字段名很正常，不等于泄露了真实密钥。真正需要保护的是用户输入的真实值。
+\end{noteBox}
+
+\section{第一次运行会发生什么}
+
+当 \code{create\_app()} 执行时，Flask 会创建应用，SQLAlchemy 会绑定应用上下文，所有蓝图被注册，然后 \code{db.create\_all()} 会检查模型并创建缺失表。只要 \code{instance/hlm.db} 存在，系统会继续使用原有数据；如果数据库不存在，则会创建空表。
+
+打开浏览器后，用户看到的是 \code{app/templates/index.html} 渲染出的单页应用。页面加载后，前端 JavaScript 会请求 \code{/api/sessions}、\code{/api/graph/data}、\code{/api/graph/timeline}、\code{/api/graph/protagonists} 等接口，填充会话列表、关系图谱、章节滑块和 AI 主人公下拉框。
+
+\chapter{Flask 应用工厂与蓝图：后端骨架}
+
+\section{应用工厂}
+
+项目采用 Flask 应用工厂模式。所谓应用工厂，就是用一个函数创建并配置 Flask 应用，而不是在模块顶层直接写死一个全局应用。这种方式适合测试，因为测试可以传入不同配置；也适合扩展，因为创建应用时可以按环境注册不同组件。
+
+\begin{lstlisting}[language=Python,caption={应用工厂核心结构}]
+db = SQLAlchemy()
+
+def create_app(config_class=Config):
+    app = Flask(__name__)
+    app.config.from_object(config_class)
+    db.init_app(app)
+    CORS(app)
+    app.register_blueprint(chat_bp, url_prefix='/api/chat')
+    app.register_blueprint(graph_bp, url_prefix='/api/graph')
+    ...
+    with app.app_context():
+        db.create_all()
+    return app
+\end{lstlisting}
+
+初学者可以把 \code{create\_app} 分成五步理解：创建应用、加载配置、初始化扩展、注册路由、准备数据库。
+
+\section{蓝图分工}
+
+蓝图是 Flask 的模块化路由机制。每个蓝图像一个小控制器，负责一组 URL。该项目蓝图分工清晰：
+
+\begin{longtable}{p{0.25\textwidth}p{0.65\textwidth}}
+\toprule
+蓝图 & 职责 \\
+\midrule
+\code{main\_bp} & 返回首页和原文页面等普通页面。 \\
+\code{chat\_bp} & 处理聊天流式接口 \code{/api/chat/stream}。 \\
+\code{sessions\_bp} & 新建、读取、删除、批量导出会话。 \\
+\code{settings\_bp} & 读取和保存模型设置、API Key、绘图模型和风格。 \\
+\code{graph\_bp} & 提供人物关系图谱、章节时间线、AI 主人公数据。 \\
+\code{council\_bp} & 提供议事厅模板、普通讨论和流式讨论。 \\
+\code{images\_bp} & 提供人物绘图、对话场景绘图、绘图提示词预览和模型测试。 \\
+\bottomrule
+\end{longtable}
+
+\section{为什么不要把所有代码写在路由里}
+
+路由函数应该主要负责解析请求、调用服务、返回响应。真正复杂的业务逻辑放在 \code{services} 目录中。例如聊天接口不直接写检索逻辑，而是调用 \code{ContextBuilder}；不直接写模型调用细节，而是调用 \code{AIService}。这样做的好处是，未来如果换模型服务、换向量库或增加测试，不需要大面积改路由。
+
+\chapter{数据库模型：会话、消息、摘要与设置}
+
+\section{四张核心表}
+
+SQLite 数据库 \code{instance/hlm.db} 当前包含 \code{sessions}、\code{messages}、\code{session\_summaries}、\code{settings} 四张表。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.2cm, every node/.style={font=\small}]
+  \tikzstyle{table}=[draw=HLMRed, fill=HLMPaper, rounded corners, minimum width=4.2cm, align=left, inner sep=6pt]
+  \node[table] (sessions) {\textbf{sessions}\\id PK\\title\\created\_at\\updated\_at\\is\_archived};
+  \node[table, right=1.7cm of sessions] (messages) {\textbf{messages}\\id PK\\session\_id FK\\role\\content\\created\_at\\tokens\_used};
+  \node[table, below=1.2cm of messages] (summaries) {\textbf{session\_summaries}\\id PK\\session\_id FK\\summary\\topics\\created\_at};
+  \node[table, below=1.2cm of sessions] (settings) {\textbf{settings}\\id PK\\key UNIQUE\\value\\updated\_at};
+  \draw[-{Latex[length=2mm]}, thick, color=HLMRed] (sessions) -- node[above]{1:N} (messages);
+  \draw[-{Latex[length=2mm]}, thick, color=HLMRed] (sessions) |- node[pos=0.75, right]{1:N} (summaries);
+\end{tikzpicture}
+\caption{SQLite 数据库关系图}
+\end{figure}
+
+\section{会话表}
+
+\code{Session} 表示一次完整对话。它有标题、创建时间、更新时间和归档状态。标题默认是“新会话”，当用户发送第一条消息后，聊天接口会把第一条用户输入截断成标题。这个设计让左侧会话列表自动变得可读。
+
+\section{消息表}
+
+\code{Message} 表是系统记忆的基础。每条消息记录属于某个会话，\code{role} 表示 \code{user} 或 \code{assistant}，\code{content} 保存正文。聊天接口先保存用户消息，再调用模型流式生成，模型回答完成后再保存助手消息。
+
+注意：系统流式返回时，用户会先在页面看到片段，但数据库只有在完整回答结束后才保存助手消息。如果中途服务异常，前端可能看到错误提示，数据库里也可能只有用户消息没有助手回答。
+
+\section{摘要表}
+
+\code{SessionSummary} 保存长会话压缩结果。项目中设定 \code{SUMMARY\_THRESHOLD = 20}，当某个会话消息数达到阈值且还没有摘要时，系统会调用摘要服务，从对话中提取 3 到 5 条核心知识点，保存到 SQLite，同时写入 ChromaDB 的 \code{hlm\_summaries} 集合。
+
+\section{设置表}
+
+\code{Setting} 用键值形式保存配置。模型列表、当前模型、绘图模型、绘图风格是明文设置；API Key 则通过 \code{cryptography.Fernet} 加密后保存。服务读取 API Key 时会解密，设置页只返回掩码形式，例如保留末尾几位，避免把真实值回传到页面。
+
+\chapter{结构化文学数据：JSON 如何帮助 AI 稳定回答}
+
+\section{characters.json}
+
+\code{characters.json} 是人物知识底座。每个人物包含家族、角色、性别、别名、出场章回、性格、命运、重要度等字段。举例来说，贾宝玉的重要度是 100，别名包括“宝玉”“宝二爷”，性格描述包含“多情善感”“厌恶仕途经济”“尊重女性”“叛逆传统”。
+
+这些字段的用途很多。上下文构建器会用人物名和别名匹配用户问题；图谱接口会根据重要度决定默认是否显示；AI 主人公界面会使用人物身份、口吻和头像；提示词会把相关人物背景加入系统消息。
+
+\section{events.json}
+
+\code{events.json} 保存代表性事件，例如“黛玉进府”“宝玉挨打”“共读西厢”“抄检大观园”“元妃省亲”等。每个事件有章回、参与人物、描述、起因、影响、关系变化和意义。
+
+当用户问“宝玉挨打后各人反应说明了什么”，系统可以识别“宝玉挨打”事件，也可以识别事件中的人物，随后把事件起因和后果加入提示词。这样回答不会只是泛泛谈性格，而能贴近事件链。
+
+\section{relations.json}
+
+\code{relations.json} 保存人物关系边。每条边有起点、终点、关系类型、子类型、强度、描述和相关章回。前端 D3 图谱会把它们渲染成不同颜色的线，例如爱情、婚姻、亲情、友情、主仆、竞争等。
+
+图谱不只是装饰，它帮助学生建立“人物不是孤立的”这一意识。王熙凤的行为必须放在贾府权力结构中理解，宝黛关系也要放在家族婚姻、木石前盟、金玉良缘等多层关系中理解。
+
+\section{chapters.json}
+
+\code{chapters.json} 是时间线数据。前端滑块使用它确定最小章回、最大章回、当前阶段事件、主题色、背景图和简要说明。学生拖动滑块时，页面视觉和关系图谱都会随章回变化。
+
+\section{protagonists.json 与 council\_topics.json}
+
+\code{protagonists.json} 定义可选 AI 主人公。它不仅保存人物名字，还包含头像资源、口吻约束、记忆边界等。系统使用这些字段让模型以角色第一人称回答，但仍然禁止虚构现代经历或小说外设定。
+
+\code{council\_topics.json} 定义议事厅模板。议事厅的教学价值在于，它把同一问题拆成多个人物立场，学生能看到不同人物如何围绕同一事件形成不同解释。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.22\textwidth]{app/static/assets/characters/jia-baoyu.png}
+\hspace{0.04\textwidth}
+\includegraphics[width=0.22\textwidth]{app/static/assets/characters/lin-daiyu.png}
+\hspace{0.04\textwidth}
+\includegraphics[width=0.22\textwidth]{app/static/assets/characters/wang-xifeng.png}
+\caption{项目自带人物资产示例：贾宝玉、林黛玉、王熙凤}
+\end{figure}
+
+\chapter{RAG 知识库：让回答带着原文和分析材料}
+
+\section{RAG 是什么}
+
+RAG 是 Retrieval-Augmented Generation，即“检索增强生成”。普通大模型回答问题时主要依赖训练时学到的知识和当前提示词；RAG 会先从外部资料库检索相关片段，再把片段放进提示词，让模型基于材料回答。
+
+在 \project{} 中，外部资料库包括两部分：完整 120 回原文和若干学术分析文章。导入脚本会把长文本切成小块，然后写入 ChromaDB。每个块都有元数据，例如来源是原文还是分析、属于哪一回、章节标题是什么、分析文章文件名是什么。
+
+\section{ChromaDB 集合}
+
+\code{RAGService} 中定义了两个集合：
+
+\begin{itemize}
+  \item \code{hlm\_knowledge}: 主知识库，保存原文章节和学术分析文章。
+  \item \code{hlm\_summaries}: 会话摘要知识库，保存长对话压缩后的 key points。
+\end{itemize}
+
+项目使用 \code{paraphrase-multilingual-MiniLM-L12-v2} 作为 embedding 模型。这个模型支持多语言语义相似度，对中文查询和中文文本块比较友好。
+
+\section{检索流程}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.9cm, every node/.style={font=\small}]
+  \tikzstyle{flowstep}=[draw=HLMRed, rounded corners, fill=HLMPaper, minimum width=3.2cm, minimum height=0.75cm, align=center]
+  \node[flowstep] (q) {用户问题};
+  \node[flowstep, below=of q] (emb) {转为向量};
+  \node[flowstep, below left=0.8cm and 1.3cm of emb] (know) {查 hlm\_knowledge\\top 5};
+  \node[flowstep, below right=0.8cm and 1.3cm of emb] (sum) {查 hlm\_summaries\\top 3};
+  \node[flowstep, below=2.2cm of emb] (ctx) {组装 RAG 上下文};
+  \node[flowstep, below=of ctx] (prompt) {加入系统提示词};
+  \node[flowstep, below=of prompt] (ans) {模型生成回答};
+  \draw[-{Latex[length=2mm]}, thick, color=HLMRed] (q) -- (emb);
+  \draw[-{Latex[length=2mm]}, thick, color=HLMRed] (emb) -- (know);
+  \draw[-{Latex[length=2mm]}, thick, color=HLMRed] (emb) -- (sum);
+  \draw[-{Latex[length=2mm]}, thick, color=HLMRed] (know) -- (ctx);
+  \draw[-{Latex[length=2mm]}, thick, color=HLMRed] (sum) -- (ctx);
+  \draw[-{Latex[length=2mm]}, thick, color=HLMRed] (ctx) -- (prompt);
+  \draw[-{Latex[length=2mm]}, thick, color=HLMRed] (prompt) -- (ans);
+\end{tikzpicture}
+\caption{RAG 检索增强回答流程}
+\end{figure}
+
+\section{为什么要限制 top\_k}
+
+系统检索知识库时默认取 5 条，检索历史摘要时默认取 3 条。这是一个平衡。取太少，可能漏掉关键信息；取太多，提示词会变长，模型成本增加，而且噪声可能干扰回答。对初学者来说，这里可以记住一个原则：RAG 不是把数据库全部塞给模型，而是挑最相关的证据。
+
+\section{原文链接}
+
+系统提示词要求：如果引用或转述原文，请使用 Markdown 超链接指向对应原文页，例如 \code{/source/novel/3}。前端还会把“第几回”这类文本自动转换成链接。这让学生能从 AI 的解释跳回原文，形成“回答--证据--原文”的学习闭环。
+
+\chapter{聊天链路：一条消息怎样穿过系统}
+
+\section{前端发送}
+
+用户在中间聊天输入框中输入问题，按 Enter 或点击发送。前端 \code{chat.js} 会检查当前会话 ID，如果没有会话，需要先新建会话；然后它向 \code{/api/chat/stream} 发送 POST 请求，请求体包含 \code{session\_id}、\code{message} 和可选的 \code{protagonist}。
+
+\section{后端保存用户消息}
+
+\code{chat.py} 收到请求后先做基础校验：消息不能为空，会话必须存在。然后它立即把用户消息保存到 \code{messages} 表。如果这是该会话第一条消息，并且标题仍是“新会话”，系统会用用户输入前 30 个字符更新会话标题。
+
+\section{构建上下文}
+
+聊天接口随后创建 \code{ContextBuilder}。上下文构建分三层：
+
+\begin{enumerate}
+  \item 构建基础系统提示词，要求模型成为《红楼梦》文学研究专家，回答时标注章回，不编造小说外事实。
+  \item 根据用户问题匹配相关人物、事件和 AI 主人公记忆，加入结构化背景。
+  \item 调用 RAG 检索原文、分析文章和历史会话摘要，加入知识片段。
+\end{enumerate}
+
+\section{调用模型并流式返回}
+
+\code{AIService.stream()} 会调用 OpenAI 兼容接口，使用设置表中的当前模型。接口返回流式 chunk，后端把每个 chunk 包装成 Server-Sent Events：
+
+\begin{lstlisting}[language=Python,caption={聊天流返回格式示意}]
+yield f"data: {json.dumps({'content': chunk}, ensure_ascii=False)}\n\n"
+\end{lstlisting}
+
+前端逐段接收并渲染，因此用户不必等完整回答生成完才看到内容。这对长答案尤其重要。
+
+\section{保存助手回答与摘要}
+
+模型回答结束后，后端把完整回答保存为 \code{assistant} 消息。随后 \code{SummaryService.should\_summarize()} 检查该会话是否已经超过 20 条消息。如果满足条件，则生成一次摘要并写入 SQLite 和 ChromaDB。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.8cm, every node/.style={font=\small}]
+  \tikzstyle{box}=[draw=HLMRed, rounded corners, fill=HLMPaper, minimum width=3.7cm, minimum height=0.7cm, align=center]
+  \node[box] (a) {输入框 sendMessage()};
+  \node[box, below=of a] (b) {POST /api/chat/stream};
+  \node[box, below=of b] (c) {保存 user 消息};
+  \node[box, below=of c] (d) {ContextBuilder.build()};
+  \node[box, below=of d] (e) {AIService.stream()};
+  \node[box, below=of e] (f) {SSE 逐段返回};
+  \node[box, below=of f] (g) {保存 assistant 消息};
+  \node[box, below=of g] (h) {必要时生成摘要};
+  \draw[-{Latex[length=2mm]}, thick, color=HLMRed] (a)--(b)--(c)--(d)--(e)--(f)--(g)--(h);
+\end{tikzpicture}
+\caption{聊天请求的端到端链路}
+\end{figure}
+
+\chapter{提示词工程：系统如何约束模型}
+
+\section{基础身份}
+
+系统提示词开头把模型设定为“专精于《红楼梦》的文学研究专家”，并列出擅长方向：人物性格、动机心理、人物言行背后原因、事件因果、人物关系变化和原文语境考证。
+
+这不是简单的人设装饰，而是回答质量控制。模型如果没有任务边界，可能回答得像泛泛的文学随笔；有了边界，它更倾向于解释“人物为什么这样做”“事件怎样改变关系”“结论依据哪一回”。
+
+\section{事实边界}
+
+提示词中非常重要的一句是：不得编造小说之外的人物经历、记忆或后设设定。这一点对 AI 主人公尤其关键。比如用户选择“林黛玉”对话，模型可以第一人称表达敏感、孤高、深情的语气，但不能说“我后来上大学读了心理学”这类小说外经历。
+
+\section{结构化背景注入}
+
+当问题中出现人物名或别名时，\code{ContextBuilder} 会从 \code{characters.json} 中抽取背景，形成“相关人物背景”。当问题命中事件名或事件人物时，会从 \code{events.json} 中抽取“相关事件”。这些结构化材料降低了模型误判人物关系的概率。
+
+\section{AI 主人公提示}
+
+如果用户选择了 AI 主人公，提示词会加入“当前用户选择的 AI 化主人公”段落，包括家族、角色、性格、命运、口吻约束、记忆边界和可用记忆。最后要求模型优先以该人物第一人称作答，并且只允许使用小说事实与系统提供的可用记忆。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.28\textwidth]{app/static/assets/characters/shi-xiangyun.png}
+\hspace{0.06\textwidth}
+\includegraphics[width=0.28\textwidth]{app/static/assets/characters/xue-baochai.png}
+\caption{AI 主人公不仅有头像，还带有口吻、身份和记忆边界}
+\end{figure}
+
+\section{RAG 片段注入}
+
+RAG 片段会以“原文与分析知识库”或“历史会话知识”的形式加入系统提示词。原文片段会尽量带上章回链接，分析文章会带上文件名。模型的回答因此更容易给出“这是第几回附近的情节”“此处可从家族利益和人物处境理解”等带证据的解释。
+
+\chapter{前端界面：HTML、CSS、JavaScript 如何协作}
+
+\section{页面布局}
+
+首页 \code{index.html} 是一个单页应用式界面。整体分为顶部栏、左侧会话列表、中间聊天区、右侧关系图谱，以及多个覆盖层弹窗。顶部栏包含系统标题、AI 主人公选择器、议事厅按钮和设置按钮。左侧管理会话，中间进行问答，右侧显示人物关系。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \draw[fill=HLMPaper, draw=HLMRed] (0,0) rectangle (12,7);
+  \draw[fill=HLMRed!12, draw=HLMRed] (0,6.2) rectangle (12,7);
+  \node at (6,6.6) {顶部栏：标题、AI 主人公、议事厅、设置};
+  \draw[fill=HLMGold!15, draw=HLMRed] (0,0) rectangle (2.4,6.2);
+  \node[align=center] at (1.2,3.1) {左侧\\会话列表};
+  \draw[fill=white, draw=HLMRed] (2.4,0) rectangle (8.2,6.2);
+  \node[align=center] at (5.3,3.1) {中间\\聊天消息与输入框};
+  \draw[fill=HLMGold!10, draw=HLMRed] (8.2,0) rectangle (12,6.2);
+  \node[align=center] at (10.1,3.1) {右侧\\人物图谱\\章节滑块};
+\end{tikzpicture}
+\caption{首页三栏布局示意}
+\end{figure}
+
+\section{chat.js}
+
+\code{chat.js} 管理会话加载、消息渲染、发送请求、流式接收、Markdown 渲染、AI 主人公选择、头像刷新和本地状态保存。它使用 \code{localStorage} 记住当前会话 ID、当前 AI 主人公等偏好。
+
+值得注意的是，前端会把 Markdown 转成 HTML，还支持 Mermaid 代码块，并会自动把“第几回”转换成原文链接。这样模型回答中的文学证据可以直接变成可点击的阅读入口。
+
+\section{graph.js}
+
+\code{graph.js} 使用 D3 v7 绘制人物关系图谱。它先请求 \code{/api/graph/timeline} 和 \code{/api/graph/protagonists}，再请求 \code{/api/graph/data}。图谱支持筛选、缩放、搜索、头像节点、关系线颜色、章节滑块和主题背景变化。
+
+默认只显示重要度不低于 75 的核心人物，这是为了避免初始画面变成过密的关系网。学生如果想看全部人物，可以点击“全部”；如果只想看爱情或亲情关系，可以点击对应筛选按钮。
+
+\section{settings.js、image.js 与 council.js}
+
+\code{settings.js} 管理设置弹窗，负责读取配置、保存模型列表、设置 API Key、选择绘图模型和绘图风格。\code{image.js} 负责打开绘图弹窗、展示图片、缩放、复位、保存、复制和显示提示词。\code{council.js} 负责议事厅模板、参与者、轮数和流式讨论展示。
+
+\chapter{人物关系图谱：从 JSON 到 D3 可视化}
+
+\section{后端准备图谱数据}
+
+\code{/api/graph/data} 接口会加载 \code{characters.json}、\code{relations.json}、\code{events.json} 和 \code{chapters.json}。如果请求参数带 \code{chapter}，系统只显示该章回之前已经出现或被关系事件激活的人物；如果没有章回参数，则会合并结构化数据和派生人物名单。
+
+节点字段包括人物 ID、家族、角色、重要度、命运、是否核心、出场章回。边字段包括起点、终点、关系类型、子类型、强度、描述和相关章回。
+
+\section{章回过滤}
+
+章回过滤的关键问题是：某些人物或关系不应该在故事早期提前出现。例如用户把滑块拉到第 3 回，系统应该突出黛玉进府附近的人物关系，而不是把后几十回所有人物命运都摊开。后端通过 \code{chapter\_intro}、关系 \code{chapters} 和事件 \code{chapter} 判断可见集合。
+
+\section{前端力导向图}
+
+D3 力导向图会给节点和边施加物理模拟，让关系网自动排布。节点越多，图越容易拥挤，所以系统提供筛选。边颜色来自关系类型，例如爱情偏红、亲情偏金、友情偏绿、竞争偏紫。头像节点让重要人物更容易被识别。
+
+\section{教学价值}
+
+关系图谱适合回答“谁和谁有关系”“这个事件涉及哪些人”“某人处在怎样的家族网络中”。但它不能替代原文阅读。图谱是地图，不是城市本身。学生应该用图谱定位，再回到原文和分析材料中理解人物动机。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{app/static/assets/backgrounds/chapter-entry.png}
+\caption{章节背景图示例：黛玉进府阶段}
+\end{figure}
+
+\chapter{AI 主人公与议事厅：角色化交互的设计}
+
+\section{AI 主人公}
+
+AI 主人公功能让用户从“研究者视角”切换到“与人物对话”。选择人物后，前端会更新头像、身份说明和输入框提示；后端会把 \code{protagonist} 参数交给 \code{ContextBuilder}；系统提示词会要求模型以该人物第一人称回答。
+
+这个功能的核心不是让模型随意扮演，而是让它在事实约束下模拟人物口吻。比如林黛玉可以敏感、含蓄、诗性，王熙凤可以精明、爽利、带权力意识，贾宝玉可以重情、厌恶仕途。但这些表达都必须服务于小说理解。
+
+\section{人物记忆边界}
+
+角色化系统最容易出错的地方是“记忆越界”。比如某人物在第 23 回时不应该知道第 74 回的抄检大观园。当前项目通过主人公配置和事件记忆列表控制可用记忆，要求回答基于小说事实与系统提供材料。未来如果要做更严格的时间旅行式对话，可以进一步让 AI 主人公也受章节滑块限制。
+
+\section{议事厅}
+
+议事厅把一个问题交给多个人物轮流讨论。后端 \code{council\_bp} 提供模板、普通讨论和流式讨论接口，服务层 \code{CouncilService} 负责组织议题、参与者和发言。前端弹窗展示议题、人物参与者、每轮发言和结论。
+
+议事厅特别适合课堂讨论。例如“如何看待宝玉挨打后的众人反应”可以让贾母、王夫人、林黛玉、薛宝钗、王熙凤等从不同利益位置发言。学生会发现，同一事件在不同人物那里有不同解释。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{app/static/assets/backgrounds/council-hall.png}
+\caption{议事厅背景资产：用于多人物讨论的视觉场景}
+\end{figure}
+
+\chapter{AI 绘图：人物肖像与对话场景}
+
+\section{绘图接口}
+
+系统的绘图功能由 \code{images.py} 蓝图和 \code{ImageGenerationService} 服务实现。主要接口包括：
+
+\begin{itemize}
+  \item \code{/api/images/generate}: 根据人物生成图像。
+  \item \code{/api/images/conversation}: 根据当前会话或自定义提示词生成对话场景。
+  \item \code{/api/images/conversation/prompt}: 预览对话场景提示词。
+  \item \code{/api/images/test}: 测试绘图模型和 API Key 是否可用。
+\end{itemize}
+
+\section{提示词组装}
+
+绘图服务不是直接把“画一个林黛玉”发给模型。它会读取人物数据、风格设置、会话上下文和当前模型，组装更完整的提示词。例如工笔风格会强调传统笔法、服饰、场景气质；对话场景会提取最近消息，尝试把抽象讨论转成视觉画面。
+
+\section{错误处理}
+
+如果没有配置 API Key，绘图接口会返回 400 错误；如果模型服务调用失败，则返回 502。前端会在弹窗里显示错误信息。对学生来说，这里是学习 Web 错误码的好例子：用户输入不满足条件通常是 400，外部服务失败通常是 502。
+
+\section{图像资产与生成图像}
+
+项目已经内置多张人物头像和章节背景，这些是静态资产；AI 绘图生成的是运行时内容。静态资产稳定、加载快、可随源码打包；生成图像更灵活，但依赖外部模型、API Key 和网络环境。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.28\textwidth]{app/static/assets/characters/qingwen.png}
+\hspace{0.05\textwidth}
+\includegraphics[width=0.28\textwidth]{app/static/assets/characters/hua-xiren.png}
+\caption{人物绘图与内置头像可以共同服务于角色识别}
+\end{figure}
+
+\chapter{设置与密钥安全：模型配置怎样保存}
+
+\section{设置页}
+
+设置弹窗允许用户输入 ZenMux API Key、选择文本模型、添加模型、选择绘图模型、添加绘图模型和选择绘图风格。前端把这些信息通过 \code{/api/settings} 发送给后端。
+
+\section{API Key 加密}
+
+\code{SettingsService.set()} 会调用 \code{encrypt()}，使用 Fernet 对真实 API Key 加密后保存到 \code{settings.value}。读取时调用 \code{decrypt()}。设置页展示配置时不会返回真实 Key，而是返回 \code{api\_key\_masked} 和 \code{has\_api\_key}。
+
+\begin{lstlisting}[language=Python,caption={设置服务的核心思路}]
+def set(self, key: str, value: str):
+    encrypted = self.encrypt(value)
+    setting = Setting.query.filter_by(key=key).first()
+    if setting:
+        setting.value = encrypted
+    else:
+        db.session.add(Setting(key=key, value=encrypted))
+    db.session.commit()
+\end{lstlisting}
+
+\section{为什么打包时要删除 api\_key}
+
+即使 API Key 是加密保存的，也不建议把它交给别人。原因有三点。第一，加密种子和代码在同一项目中，换机器后未必能解密，但仍然属于敏感残留。第二，安全审计通常要求密钥不进入交付物。第三，学生使用系统时应该配置自己的 Key，而不是共享老师或开发者的 Key。
+
+因此，打包源码和内置数据库时，正确做法是复制数据库副本，在副本中执行：
+
+\begin{lstlisting}[language=SQL,caption={打包副本中删除 API Key}]
+delete from settings where key = 'api_key';
+vacuum;
+\end{lstlisting}
+
+\section{模型列表}
+
+默认文本模型包括 \code{anthropic/claude-sonnet-4.6}、\code{z-ai/glm-5v-turbo}、\code{openai/gpt-5.4}。默认绘图模型包括 \code{openai/gpt-image-2} 和 \code{google/gemini-3-pro-image-preview}。这些名字只是配置项，是否可用取决于外部服务是否支持、账户权限是否具备、API Key 是否有效。
+
+\chapter{知识库导入脚本：原文与分析文章怎样入库}
+
+\section{脚本目标}
+
+\code{scripts/import\_knowledge.py} 的目标是构建完整 RAG 知识库。它会下载三类资料：120 回原文、49 篇分析文章、人物名单。然后对文本进行清洗、切块、分类和批量写入 ChromaDB。
+
+\section{文本切块}
+
+长文本不能直接一次塞进向量数据库，也不能直接塞进模型提示词。脚本中的 \code{chunk\_text} 会优先按段落切块，默认目标大小约 400 个中文字符，相邻块保留 80 字重叠。重叠的作用是保留上下文，避免一句话被切断后语义丢失。
+
+\section{元数据}
+
+每个知识块都有元数据。原文块会带 \code{source=novel}、\code{chapter}、\code{chapter\_title}；分析文章块会带 \code{source=analysis}、文件名和分类。检索结果返回后，系统就能知道某段材料来自哪一回或哪篇文章。
+
+\section{批量写入}
+
+\code{RAGService.add\_knowledge\_batch()} 每批写入 500 条，避免一次性占用过多内存。当前 ChromaDB 主知识库已有 1993 条向量，说明导入过程已经产生了相当完整的可检索材料。
+
+\section{可复现与网络依赖}
+
+导入脚本依赖外部 GitHub 原文和分析文章地址。如果网络不可用，脚本可能失败。教学时建议保留当前 \code{instance/chroma} 目录和 \code{instance/novel\_120.md}，这样学生即使不重新导入，也可以体验检索功能。
+
+\chapter{测试与质量保证：怎样判断系统没坏}
+
+\section{测试目录}
+
+\code{tests/} 目录包含 pytest 测试。测试覆盖设置服务、API Key 掩码、会话接口、图谱接口、议事厅降级逻辑、绘图服务在无 API Key 情况下的错误处理等。
+
+\section{运行测试}
+
+通常可以运行：
+
+\begin{lstlisting}[language=bash,caption={运行测试}]
+source .venv/bin/activate
+pytest
+\end{lstlisting}
+
+测试时不应该依赖真实 API Key。对于外部模型调用，测试应使用 monkeypatch 或假对象，避免把单元测试变成网络连通性测试。
+
+\section{手工验证清单}
+
+除自动化测试外，学生还可以做一组手工验证：
+
+\begin{enumerate}
+  \item 启动应用，首页能正常加载三栏布局。
+  \item 新建会话，发送一个简单问题，若未配置 API Key，应看到明确错误。
+  \item 打开设置页，保存模型列表和风格，再刷新页面确认仍然存在。
+  \item 拖动章节滑块，右侧图谱和背景信息应变化。
+  \item 点击人物筛选按钮，图谱节点数量应变化。
+  \item 打开议事厅，选择模板，未配置 Key 时应有可理解的降级或错误提示。
+  \item 查看原文链接，例如 \code{/source/novel/3} 能打开对应章回。
+\end{enumerate}
+
+\section{常见问题}
+
+如果页面能打开但聊天失败，优先检查 API Key 是否配置、模型名是否可用、外部服务是否能访问。如果聊天能用但 RAG 效果差，检查 \code{instance/chroma} 是否完整、知识库集合是否有记录。如果图谱空白，检查 \code{app/data/*.json} 是否存在且 JSON 格式正确。
+
+\chapter{学习路线：新学生应该怎样读这套系统}
+
+\section{第一遍：只看功能}
+
+第一次不要急着读所有代码。先启动系统，体验聊天、图谱、章节滑块、AI 主人公、议事厅和绘图。把每个按钮点一遍，记录“我点击了什么、页面发生了什么、可能请求了哪个接口”。这一步的目标是建立整体感。
+
+\section{第二遍：读入口和路由}
+
+第二遍从 \code{run.py}、\code{config.py}、\code{app/\_\_init\_\_.py} 开始，然后按蓝图阅读。建议先读 \code{chat.py}，因为它串起了数据库、上下文、RAG 和模型调用；再读 \code{graph.py}，因为它展示了结构化数据如何变成前端图谱；最后读 \code{settings.py}、\code{images.py} 和 \code{council.py}。
+
+\section{第三遍：读服务层}
+
+服务层是理解系统“聪明在哪里”的关键。阅读顺序建议是：
+
+\begin{enumerate}
+  \item \code{settings\_service.py}: 明白配置和密钥如何保存。
+  \item \code{ai\_service.py}: 明白模型调用如何封装。
+  \item \code{rag\_service.py}: 明白 ChromaDB 如何查询。
+  \item \code{context\_builder.py}: 明白提示词如何由人物、事件、RAG 拼成。
+  \item \code{summary\_service.py}: 明白长会话怎样变成摘要记忆。
+  \item \code{image\_service.py} 与 \code{council\_service.py}: 明白扩展功能如何复用已有数据。
+\end{enumerate}
+
+\section{第四遍：做一个小改动}
+
+真正理解系统最好的方式是做一个小改动。比如添加一个新人物，补充一个事件，增加一种图谱筛选，给设置页增加一个说明字段，或把摘要阈值改成可配置项。改动后运行测试并手工验证。这样学生会经历“数据--后端--前端--测试”的完整闭环。
+
+\section{推荐练习}
+
+\begin{itemize}
+  \item 练习一：在 \code{characters.json} 中添加一个人物，补充头像前先用默认系统头像，确认图谱接口返回该人物。
+  \item 练习二：在 \code{events.json} 中添加一个事件，让 \code{ContextBuilder} 能在用户问题中匹配到它。
+  \item 练习三：给图谱添加“主仆”筛选按钮，观察 \code{index.html} 和 \code{graph.js} 需要怎样配合。
+  \item 练习四：给聊天回答添加引用数量限制，避免模型输出过长。
+  \item 练习五：写一个测试验证 API Key 不会在设置接口中明文返回。
+\end{itemize}
+
+\chapter{扩展方向：可以如何继续做}
+
+\section{更严格的章回时序}
+
+当前系统已经有章节滑块和事件记忆，但聊天回答还可以进一步与当前章回绑定。比如当用户把滑块停在第 23 回，AI 主人公不应知道第 74 回后的事件。实现方式可以是在前端请求聊天时带上 \code{current\_chapter}，后端筛选人物记忆、事件和 RAG 片段。
+
+\section{更丰富的人物图谱}
+
+当前关系数据有 20 条核心关系，已经适合入门演示。未来可以扩充更多人物和关系，并引入关系随章回变化的强度。例如宝黛关系在共读西厢后增强，宝玉与贾政的冲突在挨打后急剧升高。
+
+\section{更可解释的 RAG}
+
+回答中可以显示“本次参考了哪些知识块”，包括章回、相似度、片段预览和来源类型。这样学生不仅看到答案，还能看到答案来自哪些证据。这对教学尤其有价值。
+
+\section{更完善的导出功能}
+
+会话导出目前可以服务于学习记录。未来可以导出带原文链接、人物标签、事件标签和图谱快照的学习报告。也可以把一次议事厅讨论导出成课堂材料。
+
+\section{部署与多人使用}
+
+当前项目适合本地教学和单机体验。如果要多人使用，需要考虑用户系统、权限、数据库迁移、并发、API Key 隔离、日志、限流和备份。SQLite 可以继续用于轻量场景，但多人并发时可能需要迁移到 PostgreSQL。
+
+\section{安全与隐私}
+
+扩展系统时应坚持几个原则：不要把真实 API Key 写进代码；不要在日志中打印密钥；导出数据前检查是否包含敏感设置；外部模型调用要有错误处理和超时；用户上传或输入内容进入提示词前要考虑提示词注入风险。
+
+\input{docs/student_guide/expanded_workbook.tex}
+\input{docs/student_guide/case_workshops.tex}
+
+\backmatter
+\chapter*{附录：快速索引}
+\addcontentsline{toc}{chapter}{附录：快速索引}
+
+\section{关键文件索引}
+
+\begin{longtable}{p{0.32\textwidth}p{0.58\textwidth}}
+\toprule
+文件 & 建议阅读重点 \\
+\midrule
+\code{app/\_\_init\_\_.py} & 应用工厂、扩展初始化、蓝图注册。 \\
+\code{app/models.py} & 四张数据库表及关系。 \\
+\code{app/blueprints/chat.py} & 聊天流式接口的完整链路。 \\
+\code{app/services/context\_builder.py} & 人物、事件、主人公、RAG 上下文如何组装。 \\
+\code{app/services/rag\_service.py} & ChromaDB 集合、查询和写入。 \\
+\code{app/services/settings\_service.py} & API Key 加密、模型配置、掩码显示。 \\
+\code{app/static/js/chat.js} & 前端会话、消息、流式接收和 Markdown 渲染。 \\
+\code{app/static/js/graph.js} & D3 人物图谱、筛选、章节滑块。 \\
+\code{scripts/import\_knowledge.py} & 原文和分析文章导入向量库。 \\
+\code{tests/test\_core.py} & 项目行为的自动化检查样例。 \\
+\bottomrule
+\end{longtable}
+
+\section{核心请求路径}
+
+\begin{longtable}{p{0.35\textwidth}p{0.55\textwidth}}
+\toprule
+接口 & 用途 \\
+\midrule
+\code{GET /} & 首页。 \\
+\code{POST /api/chat/stream} & 流式聊天。 \\
+\code{GET /api/sessions} & 会话列表。 \\
+\code{GET /api/graph/data} & 人物关系图谱数据。 \\
+\code{GET /api/graph/timeline} & 章节时间线数据。 \\
+\code{GET /api/graph/protagonists} & AI 主人公列表。 \\
+\code{GET/POST /api/settings} & 读取和保存设置。 \\
+\code{POST /api/council/stream} & 议事厅流式讨论。 \\
+\code{POST /api/images/generate} & 生成人物图像。 \\
+\code{GET /source/novel/<chapter>} & 查看某回原文。 \\
+\bottomrule
+\end{longtable}
+
+\section{一句话总结}
+
+\project{} 的本质是一套“文学知识增强的交互式学习系统”：Flask 提供 Web 骨架，SQLite 保存用户使用痕迹，JSON 提供稳定结构化知识，ChromaDB 提供原文与分析检索，大模型负责生成解释，前端把对话、图谱、时间线、角色和图像组织成一个适合学习《红楼梦》的界面。
+
+\end{document}

@@ -1,0 +1,1686 @@
+{
+  "贾宝玉": {
+    "family": "贾府",
+    "role": "主角",
+    "gender": "男",
+    "aliases": [
+      "宝玉",
+      "宝二爷"
+    ],
+    "chapter_intro": 3,
+    "personality": "多情善感，厌恶仕途经济，尊重女性，叛逆传统",
+    "fate": "出家为僧",
+    "importance": 100
+  },
+  "林黛玉": {
+    "family": "林府/贾府",
+    "role": "主角",
+    "gender": "女",
+    "aliases": [
+      "黛玉",
+      "颦儿",
+      "潇湘妃子"
+    ],
+    "chapter_intro": 3,
+    "personality": "才华横溢，敏感多愁，孤傲清高，深情执着",
+    "fate": "泪尽而逝",
+    "importance": 98
+  },
+  "薛宝钗": {
+    "family": "薛府/贾府",
+    "role": "主角",
+    "gender": "女",
+    "aliases": [
+      "宝钗",
+      "蘅芜君"
+    ],
+    "chapter_intro": 4,
+    "personality": "端庄大方，随分从时，心机深沉，处事圆滑",
+    "fate": "独守空房",
+    "importance": 95
+  },
+  "王熙凤": {
+    "family": "贾府",
+    "role": "管理者",
+    "gender": "女",
+    "aliases": [
+      "凤姐",
+      "琏二奶奶"
+    ],
+    "chapter_intro": 3,
+    "personality": "精明强干，泼辣狠毒，贪财弄权，八面玲珑",
+    "fate": "机关算尽太聪明，反误了卿卿性命",
+    "importance": 90
+  },
+  "贾母": {
+    "family": "贾府",
+    "role": "家长",
+    "gender": "女",
+    "aliases": [
+      "老太太",
+      "史太君"
+    ],
+    "chapter_intro": 3,
+    "personality": "慈祥权威，享乐主义，偏爱宝玉",
+    "fate": "寿终正寝",
+    "importance": 85
+  },
+  "贾政": {
+    "family": "贾府",
+    "role": "长辈",
+    "gender": "男",
+    "aliases": [
+      "二老爷"
+    ],
+    "chapter_intro": 2,
+    "personality": "迂腐守旧，重视功名，严厉古板",
+    "fate": "晚年孤独",
+    "importance": 70
+  },
+  "贾琏": {
+    "family": "贾府",
+    "role": "纨绔",
+    "gender": "男",
+    "aliases": [
+      "琏二爷"
+    ],
+    "chapter_intro": 6,
+    "personality": "好色风流，软弱无能，惧内",
+    "fate": "家道中落",
+    "importance": 65
+  },
+  "史湘云": {
+    "family": "史府/贾府",
+    "role": "金陵十二钗",
+    "gender": "女",
+    "aliases": [
+      "湘云",
+      "枕霞旧友"
+    ],
+    "chapter_intro": 20,
+    "personality": "豪爽开朗，才思敏捷，洒脱不羁",
+    "fate": "英豪阔大宽宏量，却与麒麟伏白首双星",
+    "importance": 75
+  },
+  "妙玉": {
+    "family": "玄墓蟠香寺",
+    "role": "金陵十二钗",
+    "gender": "女",
+    "aliases": [
+      "槛外人"
+    ],
+    "chapter_intro": 18,
+    "personality": "孤高自傲，洁癖清冷，内心矛盾",
+    "fate": "终陷淖泥中",
+    "importance": 60
+  },
+  "贾探春": {
+    "family": "贾府",
+    "role": "金陵十二钗",
+    "gender": "女",
+    "aliases": [
+      "探春",
+      "蕉下客"
+    ],
+    "chapter_intro": 3,
+    "personality": "精明干练，志向远大，改革意识强",
+    "fate": "远嫁他乡",
+    "importance": 70
+  },
+  "晴雯": {
+    "family": "贾府(丫鬟)",
+    "role": "丫鬟",
+    "gender": "女",
+    "aliases": [
+      "晴雯"
+    ],
+    "chapter_intro": 8,
+    "personality": "心比天高，直率刚烈，嫉恶如仇",
+    "fate": "被逐出贾府，含冤而死",
+    "importance": 65
+  },
+  "袭人": {
+    "family": "贾府(丫鬟)",
+    "role": "丫鬟",
+    "gender": "女",
+    "aliases": [
+      "袭人",
+      "花袭人"
+    ],
+    "chapter_intro": 3,
+    "personality": "温柔贤惠，忠心耿耿，善于周旋",
+    "fate": "嫁给蒋玉菡",
+    "importance": 60
+  },
+  "贾迎春": {
+    "family": "贾府",
+    "role": "金陵十二钗",
+    "gender": "女",
+    "aliases": [
+      "迎春",
+      "二木头"
+    ],
+    "chapter_intro": 3,
+    "personality": "懦弱木讷，逆来顺受，缺乏主见",
+    "fate": "误嫁中山狼，一载赴黄粱",
+    "importance": 55
+  },
+  "贾惜春": {
+    "family": "贾府",
+    "role": "金陵十二钗",
+    "gender": "女",
+    "aliases": [
+      "惜春"
+    ],
+    "chapter_intro": 3,
+    "personality": "冷淡孤僻，向往出世，心冷嘴冷",
+    "fate": "独卧青灯古佛旁",
+    "importance": 50
+  },
+  "秦可卿": {
+    "family": "贾府(宁国府)",
+    "role": "金陵十二钗",
+    "gender": "女",
+    "aliases": [
+      "可卿",
+      "兼美"
+    ],
+    "chapter_intro": 5,
+    "personality": "温柔体贴，善解人意，美艳出众",
+    "fate": "早逝，葬礼奢华",
+    "importance": 55
+  },
+  "贾元春": {
+    "family": "贾府",
+    "role": "贵妃",
+    "gender": "女",
+    "aliases": [
+      "元春",
+      "元妃"
+    ],
+    "chapter_intro": 2,
+    "personality": "端庄贤淑，身在宫廷，心系家人",
+    "fate": "虎兔相逢大梦归",
+    "importance": 70
+  },
+  "李纨": {
+    "family": "贾府",
+    "role": "寡妇",
+    "gender": "女",
+    "aliases": [
+      "李纨",
+      "稻香老农"
+    ],
+    "chapter_intro": 4,
+    "personality": "守节寡欲，以子为重，温厚平和",
+    "fate": "桃李春风结子完，到头谁似一盆兰",
+    "importance": 55
+  },
+  "薛蟠": {
+    "family": "薛府",
+    "role": "纨绔",
+    "gender": "男",
+    "aliases": [
+      "薛大傻子",
+      "呆霸王"
+    ],
+    "chapter_intro": 4,
+    "personality": "蛮横无理，好色贪财，欺男霸女",
+    "fate": "身陷囹圄",
+    "importance": 50
+  },
+  "平儿": {
+    "family": "贾府(丫鬟)",
+    "role": "丫鬟",
+    "gender": "女",
+    "aliases": [
+      "平儿"
+    ],
+    "chapter_intro": 6,
+    "personality": "温柔聪慧，善于周旋，忠心侍主",
+    "fate": "嫁给贾琏为妾",
+    "importance": 55
+  },
+  "鸳鸯": {
+    "family": "贾府(丫鬟)",
+    "role": "丫鬟",
+    "gender": "女",
+    "aliases": [
+      "鸳鸯"
+    ],
+    "chapter_intro": 24,
+    "personality": "忠贞刚烈，机智勇敢，誓死不嫁",
+    "fate": "贾母死后自缢殉主",
+    "importance": 60
+  },
+  "贾演": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 35
+  },
+  "贾代化": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 40
+  },
+  "贾敷": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 45
+  },
+  "贾敬": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 52
+  },
+  "贾珍": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 60
+  },
+  "惜春": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 70
+  },
+  "贾蓉": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 55
+  },
+  "尤氏": {
+    "family": "宁国府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 58
+  },
+  "佩凤": {
+    "family": "宁国府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "携鸾": {
+    "family": "宁国府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "银蝶": {
+    "family": "宁国府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "茄官": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "文花": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "炒豆儿": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "喜儿": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "寿儿": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "入画": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "屏儿": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "彩儿": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "瑞珠": {
+    "family": "宁国府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "宝珠": {
+    "family": "宁国府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "焦大": {
+    "family": "宁国府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 45
+  },
+  "贾源": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 35
+  },
+  "贾代善": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 45
+  },
+  "赖家": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "贾赦": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 55
+  },
+  "贾敏": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 50
+  },
+  "鹦鹉": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "翡翠": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "玻璃": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "珍珠": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "文官": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "傻大姐": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "贾琮": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 40
+  },
+  "迎春": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 70
+  },
+  "邢夫人": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 58
+  },
+  "焉红": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "翠玉": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "娇红": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "秋桐": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "费婆子": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "王善保家的": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 35
+  },
+  "王善保": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "邢岫烟": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 48
+  },
+  "王夫人": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "贾珠": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 45
+  },
+  "元春": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 75
+  },
+  "宝玉": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "宝二爷": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "赵姨娘": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "周姨娘": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "金钏": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "玉钏": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "彩云": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "彩霞": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "绣鸾": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "绣凤": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "小吉祥": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "小鹊": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "探春": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 75
+  },
+  "贾环": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 50
+  },
+  "林如海": {
+    "family": "林府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "黛玉": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "紫鹃": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "凤姐": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "凤姐儿": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "贾巧姐": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "巧姐": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "尤二姐": {
+    "family": "宁国府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 55
+  },
+  "尤老娘": {
+    "family": "宁国府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "尤三姐": {
+    "family": "宁国府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 55
+  },
+  "柳湘莲": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "彩明": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "王信夫妇": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "昭儿": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "鲍二夫妇": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "赵嬷嬷": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "丰儿": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "小红": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "善姐": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "孙绍祖": {
+    "family": "其他",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "司棋": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "绣桔": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "莲花儿": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "贾兰": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 45
+  },
+  "素云": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "碧月": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "抱琴": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "宝钗": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "李嬷嬷": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "蒋玉涵": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "麝月": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "绮霰": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "秋纹": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "碧痕": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "檀云": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "紫绡": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "茜雪": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "芳官": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "蕙香": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "佳蕙": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "坠儿": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "篆儿": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "春燕": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "茗烟": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "锄药": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "扫红": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "墨雨": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "引泉": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "扫花": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "挑云": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "伴鹤": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "双瑞": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "双寿": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "宋嬷嬷": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "秦钟": {
+    "family": "秦家",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "智能儿": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "侍书": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "翠墨": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "艾官": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "小蝉": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "钱槐": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "板儿": {
+    "family": "其他",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "史侯": {
+    "family": "史府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "史家长子": {
+    "family": "史府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "史鼐": {
+    "family": "史府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "史鼎": {
+    "family": "史府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "翠缕": {
+    "family": "史府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "葵官": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "韦大英": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "周妈妈": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "卫若兰": {
+    "family": "其他",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "王公": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "王子腾": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "薛姨妈": {
+    "family": "薛府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "王仁": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "薛公": {
+    "family": "薛府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "薛蝌": {
+    "family": "薛府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "薛宝琴": {
+    "family": "薛府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "夏金桂": {
+    "family": "薛府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "香菱": {
+    "family": "薛府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "莺儿": {
+    "family": "薛府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  },
+  "梅翰林之子": {
+    "family": "贾府",
+    "role": "配角",
+    "gender": "未知",
+    "aliases": [],
+    "chapter_intro": 0,
+    "personality": "",
+    "fate": "",
+    "importance": 30
+  }
+}

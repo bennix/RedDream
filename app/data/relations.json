@@ -1,0 +1,22 @@
+[
+  {"source": "贾宝玉", "target": "林黛玉", "type": "恋人", "subtype": "爱情", "strength": 10, "chapters": [3, 23, 32, 57, 97], "description": "木石前盟，前世情缘，两情相悦却终不能相守"},
+  {"source": "贾宝玉", "target": "薛宝钗", "type": "夫妻", "subtype": "婚姻", "strength": 6, "chapters": [4, 28, 97], "description": "金玉良缘，奉父母之命成婚，宝玉心中始终是黛玉"},
+  {"source": "贾宝玉", "target": "贾母", "type": "祖孙", "subtype": "亲情", "strength": 9, "chapters": [3, 25, 33], "description": "贾母最宠爱的孙子，视若掌上明珠"},
+  {"source": "贾宝玉", "target": "贾政", "type": "父子", "subtype": "亲情", "strength": 4, "chapters": [2, 17, 33], "description": "父子关系紧张，贾政严厉管教，宝玉叛逆抵抗"},
+  {"source": "贾宝玉", "target": "王熙凤", "type": "堂兄妹", "subtype": "亲情", "strength": 7, "chapters": [3, 25], "description": "凤姐对宝玉疼爱有加，关系亲密"},
+  {"source": "贾宝玉", "target": "史湘云", "type": "表兄妹", "subtype": "友情", "strength": 8, "chapters": [20, 31, 62], "description": "青梅竹马，志趣相投，关系融洽"},
+  {"source": "贾宝玉", "target": "晴雯", "type": "主仆", "subtype": "情谊", "strength": 8, "chapters": [8, 52, 77], "description": "宝玉最心疼的丫鬟，晴雯被逐宝玉悲痛作《芙蓉女儿诔》"},
+  {"source": "贾宝玉", "target": "袭人", "type": "主仆", "subtype": "情谊", "strength": 7, "chapters": [3, 6, 120], "description": "袭人是宝玉最亲近的丫鬟，忠心服侍"},
+  {"source": "贾宝玉", "target": "贾探春", "type": "兄妹", "subtype": "亲情", "strength": 7, "chapters": [3, 55, 70], "description": "同父异母的兄妹，关系尚好，探春有才干"},
+  {"source": "贾宝玉", "target": "妙玉", "type": "友人", "subtype": "情谊", "strength": 6, "chapters": [18, 41, 63], "description": "妙玉送宝玉生日帖，有隐情在内"},
+  {"source": "林黛玉", "target": "薛宝钗", "type": "竞争", "subtype": "情敌", "strength": 7, "chapters": [5, 28, 45], "description": "同住贾府，同爱宝玉，从猜疑对立到惺惺相惜"},
+  {"source": "林黛玉", "target": "贾母", "type": "祖孙", "subtype": "亲情", "strength": 8, "chapters": [3, 25, 57], "description": "贾母的外孙女，接入贾府抚养，甚为疼爱"},
+  {"source": "林黛玉", "target": "史湘云", "type": "姐妹", "subtype": "友情", "strength": 7, "chapters": [20, 31, 62], "description": "时有口角，但志趣相投，互为知己"},
+  {"source": "王熙凤", "target": "贾琏", "type": "夫妻", "subtype": "婚姻", "strength": 5, "chapters": [3, 12, 65], "description": "凤姐当家理事，贾琏惧内，夫妻矛盾重重"},
+  {"source": "王熙凤", "target": "贾母", "type": "孙媳", "subtype": "亲情", "strength": 8, "chapters": [3, 38], "description": "凤姐善于奉承贾母，深得欢心"},
+  {"source": "王熙凤", "target": "平儿", "type": "主仆", "subtype": "情谊", "strength": 7, "chapters": [6, 44], "description": "平儿是凤姐的心腹，协助管理府务"},
+  {"source": "贾探春", "target": "贾母", "type": "祖孙", "subtype": "亲情", "strength": 6, "chapters": [3, 55], "description": "探春精明，贾母赏识其才干"},
+  {"source": "薛宝钗", "target": "史湘云", "type": "姐妹", "subtype": "友情", "strength": 8, "chapters": [20, 37, 62], "description": "两人性格相近，宝钗体贴湘云，关系亲密"},
+  {"source": "薛宝钗", "target": "贾母", "type": "亲戚", "subtype": "亲情", "strength": 6, "chapters": [4, 22], "description": "薛家与贾府世代姻亲，贾母对宝钗印象良好"},
+  {"source": "贾母", "target": "贾政", "type": "母子", "subtype": "亲情", "strength": 7, "chapters": [2, 33], "description": "贾政对贾母孝顺，但贾母偏爱宝玉，常庇护宝玉免受贾政责打"}
+]
